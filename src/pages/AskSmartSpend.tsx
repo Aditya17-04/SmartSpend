@@ -200,8 +200,11 @@ function buildReply(query: string, snap: FinSnap): { blocks: ContentBlock[]; chi
 
 /** Minimal snapshot sent to the AI — avoids blowing the OTPM limit. */
 function buildAIContext(snap: FinSnap) {
-  const monthTx = snap.transactions
-    .filter(t => isThisMonth(t.date))
+  const thisMonthTxns = snap.transactions.filter(t => isThisMonth(t.date));
+  const monthCategories = catMap(thisMonthTxns);
+  const categorySpent = new Map(monthCategories);
+
+  const recentTransactions = thisMonthTxns
     .slice(0, 20) // cap at 20 recent transactions
     .map(t => ({ date: t.date, type: t.type, category: t.category, amount: t.amount, note: t.note }));
 
@@ -210,13 +213,17 @@ function buildAIContext(snap: FinSnap) {
     thisMonthIncome: snap.thisMonthIncome,
     totalBalance: snap.totalBalance,
     effectiveBudget: snap.effectiveBudget,
-    recentTransactions: monthTx,
-    topCategories: catMap(snap.transactions.filter(t => isThisMonth(t.date))).slice(0, 5),
-    budgets: snap.budgets.map(b => ({ category: b.category, limit: b.limit, spent: b.spent })),
+    recentTransactions,
+    topCategories: monthCategories.slice(0, 5),
+    budgets: snap.budgets.map(b => ({
+      category: b.category,
+      limit: b.limit,
+      spent: categorySpent.get(b.category) ?? 0,
+    })),
   };
 }
 
-async function geminiReply(query: string, snap: FinSnap): Promise<string> {
+async function aiReply(query: string, snap: FinSnap): Promise<string> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 20000);
   let res: Response;
@@ -499,11 +506,11 @@ export function AskSmartSpend() {
     setTimeout(async () => {
       let blocks: ContentBlock[]; let chips: string[] = [];
       try {
-        blocks = [{ type: 'text', content: await geminiReply(query, snap) }];
+        blocks = [{ type: 'text', content: await aiReply(query, snap) }];
         chips = ['How much spent?', 'Budget status', 'Save tips'];
       } catch (err) {
         const errMsg = err instanceof Error ? err.message : 'AI unavailable';
-        console.error('[SmartSpend AI] Gemini failed:', errMsg);
+        console.error('[SmartSpend AI] Request failed:', errMsg);
         blocks = [{ type: 'text', content: `⚠️ AI error: ${errMsg}\n\nFalling back to local data:` }, ...buildReply(query, snap).blocks];
         chips = buildReply(query, snap).chips;
       }
@@ -543,7 +550,7 @@ export function AskSmartSpend() {
                 <h1 className="text-white font-bold text-[14px] tracking-tight">Ask SmartSpend</h1>
                 <span className="px-1.5 py-0.5 rounded text-[9px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 tracking-widest uppercase">Live</span>
               </div>
-              <p className="text-white/30 text-[10px] mt-0.5">Gemini-powered financial co-pilot</p>
+              <p className="text-white/30 text-[10px] mt-0.5">Groq-powered financial co-pilot</p>
             </div>
           </div>
 

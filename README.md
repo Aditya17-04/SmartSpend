@@ -8,7 +8,8 @@
 
 SmartSpend is a modern, privacy-first personal finance platform designed to make money management effortless. Track expenses, manage dynamic category budgets, gain deep spending analytics, and get personalized financial guidance through an integrated AI assistant.
 
-[![React](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![React](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=rea
+ct&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-8.1-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
@@ -35,7 +36,7 @@ SmartSpend is a modern, privacy-first personal finance platform designed to make
 
 ### 🤖 AskSmartSpend — AI Financial Coach
 - **24/7 Context-Aware Assistance:** Ask questions in plain language regarding your spending trends and saving strategies.
-- **Groq & Qwen AI Backend:** High-speed inference using state-of-the-art LLMs via secure serverless functions.
+- **Groq AI Backend:** High-speed inference using state-of-the-art LLMs via secure serverless functions.
 - **Actionable Recommendations:** Get automated weekly spending digests and tailored tips to optimize your cash flow.
 
 ### 👨‍👩‍👦 Parent Dashboard & Family Access
@@ -65,7 +66,7 @@ SmartSpend is a modern, privacy-first personal finance platform designed to make
 | **Motion & Animations** | [Framer Motion](https://www.framer.com/motion/) |
 | **Charts & Visualizations** | [Recharts](https://recharts.org/) |
 | **Database & Auth** | [Supabase](https://supabase.com/) (PostgreSQL with RLS) |
-| **AI Integration** | [Gemini API](https://ai.google.dev/) ([gemini-2.0-flash](https://deepmind.google/technologies/gemini/)) via Serverless API |
+| **AI Integration** | [Groq API](https://groq.com/) (`openai/gpt-oss-120b`) via Serverless API |
 | **Document Processing** | [jsPDF](https://github.com/parallax/jsPDF), [SheetJS (xlsx)](https://sheetjs.com/), [PDF.js](https://mozilla.github.io/pdf.js/) |
 | **Linting & Code Quality** | [Oxlint](https://oxc.rs/) |
 
@@ -205,7 +206,7 @@ SmartSpend is architected around the principle of user data sovereignty:
 3. Add the environment variables:
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY`
-   - `GEMINI_API_KEY`
+   - `GROQ_API_KEY`
 4. Deploy! Vercel will automatically build the Vite frontend and expose `/api/chat.ts` as a serverless function.
 
 ---
